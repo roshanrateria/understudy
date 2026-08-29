@@ -1,0 +1,68 @@
+# Environment variables & credentials (CRITICAL - never commit secrets)
+.env
+*.env
+*.env.*
+!.env.example
+*.pem
+*.key
+*.json_creds
+credentials.json
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Local Understudy test/runtime data
+_local_data/
+_smoketest_data/
+_smoketest_structured/
+corpus_pyjwt/
+_index/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node / Scratch
+node_modules/
+scratch/

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understudy — Adaptive Onboarding Partner</title>
+<meta name="description" content="AI-powered adaptive onboarding that asks first, closes exactly the gap that exists, and feeds friction signals back into org-level documentation debt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Top bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" stroke="url(#lg)" stroke-width="2.5"/>
+            <path d="M9 14.5L12.5 18L19 10" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="lg" x1="2" y1="2" x2="26" y2="26"><stop stop-color="#6ee7d0"/><stop offset="1" stop-color="#4f8ff7"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Understudy</h1>
+          <p class="tagline">Adaptive onboarding — asks first, closes exactly the gap that exists</p>
+        </div>
+      </div>
+      <div class="session-controls">
+        <div class="user-picker">
+          <label for="userSelect">Onboarding as</label>
+          <div class="select-wrap">
+            <select id="userSelect">
+              <option value="alex">Alex</option>
+              <option value="bailey">Bailey</option>
+            </select>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <button id="startBtn" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
+          Start Session
+        </button>
+        <button id="endBtn" class="btn btn-ghost" disabled>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" fill="currentColor"/></svg>
+          End
+        </button>
+        <span id="statusPill" class="status-pill">idle</span>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="workspace">
+
+      <!-- Chat panel -->
+      <section class="chat-panel glass-card">
+        <div class="card-header">
+          <div class="card-icon chat-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H5l-3 3V3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>Session</h2>
+          <span id="topicBadge" class="topic-badge" style="display:none;"></span>
+        </div>
+
+        <div id="chatLog" class="chat-log">
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M14 20h12M20 14v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <p>Select a user and click <strong>Start Session</strong> to begin onboarding</p>
+          </div>
+        </div>
+
+        <div id="typingIndicator" class="typing-indicator" style="display:none;">
+          <span></span><span></span><span></span>
+          <em>Understudy is thinking…</em>
+        </div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <input id="chatInput" type="text" placeholder="Type your answer…" autocomplete="off" disabled />
+          <button type="submit" id="sendBtn" class="btn btn-send" disabled>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 2L7 9M14 2L10 14L7 9M14 2L1 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <button id="nextTopicBtn" class="btn btn-next" style="display:none;">
+          Next concept
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </section>
+
+      <!-- Right column -->
+      <aside class="side-col">
+
+        <!-- Skill graph (radar chart) -->
+        <section class="skill-panel glass-card">
+          <div class="card-header">
+            <div class="card-icon skill-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </div>
+            <h2>Skill Graph</h2>
+            <span class="card-label">per-user · private</span>
+          </div>
+          <div id="skillGraph" class="skill-graph">
+            <canvas id="radarCanvas" width="260" height="260" style="display:none;"></canvas>
+            <p class="empty-text" id="skillEmptyText">Start a session to see confidence build per concept.</p>
+          </div>
+          <div id="skillLegend" class="skill-legend"></div>
+        </section>
+
+        <!-- Session history -->
+        <section class="history-panel glass-card">
+          <div class="card-header">
+            <div class="card-icon history-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Session History</h2>
+            <span class="card-label">persisted</span>
+          </div>
+          <div id="sessionHistory" class="session-history">
+            <p class="empty-text">No past sessions yet.</p>
+          </div>
+        </section>
+
+        <!-- Doc debt -->
+        <section class="debt-panel glass-card">
+          <div class="card-header">
+            <div class="card-icon debt-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L1 5v6l7 4 7-4V5L8 1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M1 5l7 4 7-4M8 9v6" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Documentation Debt</h2>
+            <span class="card-label">org-wide · anonymized</span>
+          </div>
+          <p class="debt-hint">Flags concepts where multiple new hires independently struggled — the flywheel effect.</p>
+          <div id="docDebt" class="doc-debt">
+            <p class="empty-text">No signal yet — needs 2+ people to hit the same concept.</p>
+          </div>
+        </section>
+
+        <!-- Architecture -->
+        <section class="arch-panel glass-card">
+          <div class="card-header clickable" id="archToggle">
+            <div class="card-icon arch-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="10" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="10" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.5h4M6 12.5h4M3.5 6v4M12.5 6v4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            </div>
+            <h2>Architecture</h2>
+            <svg class="arch-chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div id="archContent" class="arch-content collapsed">
+            <div id="archDiagram" class="arch-diagram"></div>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Built with</span>
+      <span class="footer-tech">Gemini 3.5 Flash</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tech">Google ADK</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tech">Cloud Run</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-tech">Firestore</span>
+    </footer>
+
+  </div>
+
+  <!-- Citation modal -->
+  <div id="citationModal" class="citation-modal" style="display:none;">
+    <div class="citation-modal-backdrop"></div>
+    <div class="citation-modal-content glass-card">
+      <div class="citation-modal-header">
+        <span class="citation-modal-title">Source Chunk</span>
+        <button id="citationClose" class="citation-modal-close">&times;</button>
+      </div>
+      <div id="citationBody" class="citation-modal-body">
+        <p>Loading…</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

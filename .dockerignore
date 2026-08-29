@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+_local_data/
+_smoketest_data/
+_index/
+corpus_pyjwt/
+concepts_manifest.json
+.env
+.git/
